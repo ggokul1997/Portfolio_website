@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G Gokul - Prompt Engineer & GenAI Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0070F3',
+                        secondary: '#7C3AED',
+                        accent: '#10B981',
+                        dark: '#111827',
+                        'dark-lighter': '#374151',
+                        'gray-medium': '#6B7280',
+                        'gray-light': '#F9FAFB'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'typing': 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #0070F3; }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #0070F3;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0070F3 0%, #7C3AED 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .skill-pill {
+            transition: all 0.2s ease;
+        }
+        
+        .skill-pill:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-dot {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background-color: #0070F3;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-light">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-bold text-xl text-dark">G Gokul</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-medium hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="text-gray-medium hover:text-primary transition-colors">About</a>
+                    <a href="#projects" class="text-gray-medium hover:text-primary transition-colors">Projects</a>
+                    <a href="#skills" class="text-gray-medium hover:text-primary transition-colors">Skills</a>
+                    <a href="#contact" class="text-gray-medium hover:text-primary transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-dark">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center gradient-bg">
+        <div class="max-w-6xl mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white animate-fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4">
+                        Hi, I'm <span class="text-yellow-300">G Gokul</span>
+                    </h1>
+                    <div class="text-2xl md:text-3xl mb-6 typing-animation">
+                        Prompt Engineer • GenAI Developer • MERN Stack Developer
+                    </div>
+                    <p class="text-xl mb-8 text-white/90 leading-relaxed">
+                        Full-stack developer and AI engineer focused on agentic AI systems. I design and deploy enterprise-grade agents and RAG pipelines, building intuitive UIs so non-technical users get real value.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('projects')" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all hover:scale-105">
+                            View Projects
+                        </button>
+                        <a href="/assets/resume.pdf" download class="border border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all">
+                            <i class="fas fa-download mr-2"></i>Resume
+                        </a>
+                    </div>
+                </div>
+                <div class="relative animate-slide-up">
+                    <!-- Professional headshot placeholder -->
+                    <!-- A professional headshot of a young software engineer with a friendly smile -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=600" 
+                         alt="G Gokul - Professional headshot" 
+                         class="rounded-2xl shadow-2xl w-full max-w-md mx-auto">
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-primary/20 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">About Me</h2>
+                <p class="text-xl text-gray-medium max-w-3xl mx-auto">
+                    Passionate about building AI-powered solutions that bridge the gap between complex technology and user-friendly experiences.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl bg-gray-light card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-robot text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">AI Engineering</h3>
+                    <p class="text-gray-medium">Specializing in LangChain, LangGraph, and OpenAI APIs to build enterprise-grade AI agents and RAG pipelines.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-gray-light card-hover">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-code text-2xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Full-Stack Development</h3>
+                    <p class="text-gray-medium">MERN stack expertise with focus on scalable architectures, clean code, and exceptional user experiences.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-gray-light card-hover">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lightbulb text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Product Innovation</h3>
+                    <p class="text-gray-medium">Bridging technical complexity with intuitive design to deliver products that users love and businesses value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-light">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-medium">A showcase of my recent work in AI, web development, and innovation</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: BranchGPT -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <!-- Screenshot of a ChatGPT-like interface with branching conversation threads -->
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
+                         alt="BranchGPT - AI chat interface with branching conversations" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-dark">BranchGPT</h3>
+                            <span class="text-sm text-gray-medium bg-primary/10 px-3 py-1 rounded-full">2025</span>
+                        </div>
+                        <p class="text-gray-medium mb-4">
+                            ChatGPT-like app with branching agent memory. Features sidebar threads for contextual queries and parallel reasoning via LangChain + OpenAI Assistants.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-pill bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">LangChain</span>
+                            <span class="skill-pill bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm">OpenAI API</span>
+                            <span class="skill-pill bg-accent/10 text-accent px-3 py-1 rounded-full text-sm">React</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="openCaseStudy('branchgpt')" class="flex-1 bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all">
+                                Case Study
+                            </button>
+                            <a href="#" class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Semantic Subtitle Translator -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <!-- Chrome extension interface showing translated subtitles -->
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
+                         alt="Chrome extension interface with translation features" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-dark">Semantic Subtitle Translator</h3>
+                            <span class="text-sm text-gray-medium bg-secondary/10 px-3 py-1 rounded-full">2024</span>
+                        </div>
+                        <p class="text-gray-medium mb-4">
+                            Chrome extension for real-time subtitle translation on YouTube. LangChain + OpenAI powered with focus on latency and unobtrusive UX.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-pill bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Chrome Extension</span>
+                            <span class="skill-pill bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm">LangChain</span>
+                            <span class="skill-pill bg-accent/10 text-accent px-3 py-1 rounded-full text-sm">JavaScript</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="openCaseStudy('translator')" class="flex-1 bg-secondary text-white px-4 py-2 rounded-lg hover:bg-secondary/90 transition-all">
+                                Case Study
+                            </button>
+                            <a href="#" class="px-4 py-2 border border-secondary text-secondary rounded-lg hover:bg-secondary hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: E-commerce Platform -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover md:col-span-2 lg:col-span-1">
+                    <!-- Modern e-commerce website interface -->
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
+                         alt="Modern e-commerce platform interface" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-dark">E-commerce Platform</h3>
+                            <span class="text-sm text-gray-medium bg-accent/10 px-3 py-1 rounded-full">2024</span>
+                        </div>
+                        <p class="text-gray-medium mb-4">
+                            Full MERN stack e-commerce platform with product catalog, cart system, authentication, and admin dashboard. Scalable REST backend with clean React UI.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-pill bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">MERN Stack</span>
+                            <span class="skill-pill bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm">REST API</span>
+                            <span class="skill-pill bg-accent/10 text-accent px-3 py-1 rounded-full text-sm">Redux</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="flex-1 bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent/90 transition-all">
+                                Live Demo
+                            </button>
+                            <a href="#" class="px-4 py-2 border border-accent text-accent rounded-lg hover:bg-accent hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Skills & Technologies</h2>
+                <p class="text-xl text-gray-medium">Technologies I work with to bring ideas to life</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- AI/LLM Skills -->
+                <div class="bg-gray-light p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
+                        <i class="fas fa-brain text-primary mr-3"></i>AI/LLM
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">LangChain</div>
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">LangGraph</div>
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">LlamaIndex</div>
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">Prompt Engineering</div>
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">RAG</div>
+                        <div class="skill-pill bg-primary/10 text-primary px-4 py-2 rounded-full">Vector Embeddings</div>
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="bg-gray-light p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
+                        <i class="fas fa-server text-secondary mr-3"></i>Backend
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="skill-pill bg-secondary/10 text-secondary px-4 py-2 rounded-full">Node.js</div>
+                        <div class="skill-pill bg-secondary/10 text-secondary px-4 py-2 rounded-full">Express</div>
+                        <div class="skill-pill bg-secondary/10 text-secondary px-4 py-2 rounded-full">Flask (Python)</div>
+                        <div class="skill-pill bg-secondary/10 text-secondary px-4 py-2 rounded-full">REST APIs</div>
+                        <div class="skill-pill bg-secondary/10 text-secondary px-4 py-2 rounded-full">Data Modeling</div>
+                    </div>
+                </div>
+
+                <!-- Frontend Skills -->
+                <div class="bg-gray-light p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
+                        <i class="fas fa-palette text-accent mr-3"></i>Frontend
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="skill-pill bg-accent/10 text-accent px-4 py-2 rounded-full">React</div>
+                        <div class="skill-pill bg-accent/10 text-accent px-4 py-2 rounded-full">React Router</div>
+                        <div class="skill-pill bg-accent/10 text-accent px-4 py-2 rounded-full">Redux</div>
+                        <div class="skill-pill bg-accent/10 text-accent px-4 py-2 rounded-full">Chrome Extension</div>
+                        <div class="skill-pill bg-accent/10 text-accent px-4 py-2 rounded-full">TypeScript</div>
+                    </div>
+                </div>
+
+                <!-- Dev Practices -->
+                <div class="bg-gray-light p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
+                        <i class="fas fa-tools text-dark-lighter mr-3"></i>Dev Practices
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="skill-pill bg-dark-lighter/10 text-dark-lighter px-4 py-2 rounded-full">Git & GitHub</div>
+                        <div class="skill-pill bg-dark-lighter/10 text-dark-lighter px-4 py-2 rounded-full">MERN Stack</div>
+                        <div class="skill-pill bg-dark-lighter/10 text-dark-lighter px-4 py-2 rounded-full">Networking</div>
+                        <div class="skill-pill bg-dark-lighter/10 text-dark-lighter px-4 py-2 rounded-full">Testing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-light">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Let's Connect</h2>
+                <p class="text-xl text-gray-medium">Ready to collaborate on your next AI-powered project?</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-dark mb-6">Send a Message</h3>
+                    <form id="contactForm" data-implementation="Should integrate with Node.js backend for email sending">
+                        <div class="mb-4">
+                            <label class="block text-dark font-semibold mb-2">Name</label>
+                            <input type="text" data-bind="form.name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition-colors" placeholder="Your Name">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-dark font-semibold mb-2">Email</label>
+                            <input type="email" data-bind="form.email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition-colors" placeholder="your.email@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-dark font-semibold mb-2">Message</label>
+                            <textarea data-bind="form.message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition-colors" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" data-event="click:handleSubmit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-dark mb-4">Get in Touch</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary w-6 mr-4"></i>
+                                <a href="mailto:ggokull997@gmail.com" class="text-gray-medium hover:text-primary">ggokull997@gmail.com</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-github text-primary w-6 mr-4"></i>
+                                <a href="https://github.com/ggokull997" target="_blank" class="text-gray-medium hover:text-primary">github.com/ggokull997</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary w-6 mr-4"></i>
+                                <span class="text-gray-medium">Alappuzha, Kerala</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-primary to-secondary p-6 rounded-2xl text-white">
+                        <h3 class="text-xl font-bold mb-4">Languages</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span>English</span>
+                                <div class="w-16 bg-white/30 rounded-full h-2">
+                                    <div class="bg-white h-2 rounded-full w-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Malayalam</span>
+                                <div class="w-16 bg-white/30 rounded-full h-2">
+                                    <div class="bg-white h-2 rounded-full w-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Hindi</span>
+                                <div class="w-16 bg-white/30 rounded-full h-2">
+                                    <div class="bg-white h-2 rounded-full w-5/6"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4">G Gokul</h3>
+                <p class="text-white/70 mb-6">Prompt Engineer • GenAI Developer • MERN Stack Developer</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="mailto:ggokull997@gmail.com" class="text-white/70 hover:text-white text-xl transition-colors">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/ggokull997" target="_blank" class="text-white/70 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/ggokul" target="_blank" class="text-white/70 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <p class="text-white/50 text-sm">© 2025 G Gokul. Built with React, Node.js & passion for AI innovation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Modal -->
+    <div id="caseStudyModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="p-8" id="caseStudyContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+                <div class="p-6 border-t border-gray-200">
+                    <button onclick="closeCaseStudy()" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-all">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation scroll effects
+        (function() {
+            const nav = document.querySelector('nav');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                
+                if (currentScrollY > 100) {
+                    nav.classList.add('bg-white/95');
+                    nav.classList.remove('bg-white/90');
+                } else {
+                    nav.classList.add('bg-white/90');
+                    nav.classList.remove('bg-white/95');
+                }
+                
+                lastScrollY = currentScrollY;
+            });
+        })();
+
+        // Smooth scrolling for navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // TODO: Implement form submission to Node.js backend
+            alert('Thank you for your message! I\'ll get back to you soon.');
+        });
+
+        // Case study functionality
+        const caseStudies = {
+            branchgpt: {
+                title: 'BranchGPT: Conversational AI with Memory Branching',
+                content: `
+                    <h3 class="text-2xl font-bold text-dark mb-6">Project Overview</h3>
+                    <p class="text-gray-medium mb-6 leading-relaxed">
+                        BranchGPT represents a significant evolution in conversational AI interfaces, introducing branching conversation threads that allow users to explore multiple reasoning paths simultaneously. Built with LangChain and OpenAI's Assistants API, it addresses the limitation of linear conversations in traditional chat interfaces.
+                    </p>
+                    
+                    <h4 class="text-xl font-bold text-dark mb-4">Technical Architecture</h4>
+                    <ul class="text-gray-medium mb-6 space-y-2 list-disc list-inside">
+                        <li>Frontend: React 18 with TypeScript for type-safe development</li>
+                        <li>AI Layer: LangChain framework with OpenAI Assistants API integration</li>
+                        <li>Memory System: Custom vector store for persistent context branching</li>
+                        <li>State Management: Redux Toolkit for complex conversation state</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-dark mb-4">Key Innovations</h4>
+                    <ul class="text-gray-medium mb-6 space-y-2 list-disc list-inside">
+                        <li><strong>Parallel Reasoning:</strong> Multiple conversation threads run simultaneously with shared context</li>
+                        <li><strong>Contextual Queries:</strong> Text selection triggers sidebar threads for deeper exploration</li>
+                        <li><strong>Memory Persistence:</strong> Conversation history maintains relevance across branches</li>
+                        <li><strong>Smart Merging:</strong> Insights from different branches can be consolidated</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-dark mb-4">Performance Metrics</h4>
+                    <div class="bg-gray-light p-4 rounded-lg mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><strong>Response Time:</strong> < 2 seconds</div>
+                            <div><strong>Context Retention:</strong> 95% accuracy</div>
+                            <div><strong>Branch Limit:</strong> 10 simultaneous threads</div>
+                            <div><strong>Memory Efficiency:</strong> 40% improvement over linear chats</div>
+                        </div>
+                    </div>
+                `
+            },
+            translator: {
+                title: 'Semantic Subtitle Translator: Real-time YouTube Translation',
+                content: `
+                    <h3 class="text-2xl font-bold text-dark mb-6">Project Overview</h3>
+                    <p class="text-gray-medium mb-6 leading-relaxed">
+                        The Semantic Subtitle Translator is a Chrome extension that provides real-time, context-aware translation of YouTube subtitles. Unlike traditional word-for-word translation, it uses LangChain and OpenAI's language models to understand context and provide semantically accurate translations.
+                    </p>
+                    
+                    <h4 class="text-xl font-bold text-dark mb-4">Technical Implementation</h4>
+                    <ul class="text-gray-medium mb-6 space-y-2 list-disc list-inside">
+                        <li>Chrome Extension API for seamless YouTube integration</li>
+                        <li>LangChain for prompt engineering and context management</li>
+                        <li>OpenAI API for high-quality semantic translation</li>
+                        <li>Custom DOM manipulation for subtitle injection</li>
+                        <li>Caching system for improved performance and cost optimization</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-dark mb-4">User Experience Features</h4>
+                    <ul class="text-gray-medium mb-6 space-y-2 list-disc list-inside">
+                        <li><strong>Unobtrusive Design:</strong> Minimal UI that doesn't interfere with viewing</li>
+                        <li><strong>Language Detection:</strong> Automatic source language identification</li>
+                        <li><strong>Style Preservation:</strong> Maintains YouTube's native subtitle styling</li>
+                        <li><strong>Instant Toggle:</strong> Switch between original and translated subtitles</li>
+                        <li><strong>Offline Caching:</strong> Previously translated content works without internet</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-dark mb-4">Performance Optimizations</h4>
+                    <div class="bg-gray-light p-4 rounded-lg mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><strong>Latency:</strong> < 500ms for cached content</div>
+                            <div><strong>Accuracy:</strong> 92% semantic correctness</div>
+                            <div><strong>Supported Languages:</strong> 40+ languages</div>
+                            <div><strong>Memory Usage:</strong> < 50MB extension overhead</div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openCaseStudy(projectId) {
+            const modal = document.getElementById('caseStudyModal');
+            const content = document.getElementById('caseStudyContent');
+            const study = caseStudies[projectId];
+            
+            if (study) {
+                content.innerHTML = `
+                    <h2 class="text-3xl font-bold text-dark mb-8">${study.title}</h2>
+                    ${study.content}
+                `;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeCaseStudy() {
+            const modal = document.getElementById('caseStudyModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('caseStudyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCaseStudy();
+            }
+        });
+
+        // Scroll animations for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.card-hover, .skill-pill');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
