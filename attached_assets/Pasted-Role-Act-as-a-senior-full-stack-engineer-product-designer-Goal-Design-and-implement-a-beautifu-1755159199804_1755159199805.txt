@@ -1,0 +1,65 @@
+Role: Act as a senior full-stack engineer + product designer.
+Goal: Design and implement a beautiful, highly unique personal portfolio with a React frontend and a Node.js backend. Ship a production-ready repo with docs, tests, and deployment scripts.
+
+Profile & Content
+
+Name: G Gokul 
+
+Tagline: Prompt Engineer • GenAI Developer • MERN Stack Developer 
+
+About/Bio (first-person):
+I’m G Gokul, a full-stack developer and AI engineer focused on agentic AI systems. I design and deploy enterprise-grade agents and RAG pipelines using LangChain/LangGraph and OpenAI APIs, and build intuitive UIs so non-technical users get real value. My background spans MERN applications, Flask services, and production APIs; I care about reliable UX, clean architecture, and shipping fast without sacrificing quality. 
+
+Skills (grouped):
+
+AI/LLM: LangChain, LangGraph, LlamaIndex, Prompt Engineering, RAG, Vector Embeddings 
+
+Backend: Node.js, Express, Flask (Python), REST APIs, Data Modeling 
+
+Frontend: React, React Router, Redux, Chrome Extension development 
+
+Dev Practices: Git & GitHub, MERN stack workflows; Networking basics 
+
+Languages: English, Malayalam, Hindi 
+
+Projects (showcase 3; add more later):
+
+BranchGPT — ChatGPT-like app with branching agent memory (2025*)
+
+Branching sidebar threads on selected text for contextual queries
+
+Parallel/agentic reasoning via LangChain + OpenAI Assistants
+
+Custom UI for fast exploration of alternatives and context 
+
+Semantic Subtitle Translator — Chrome extension (2024*)
+
+Real-time subtitle translation & injection for YouTube
+
+LangChain + OpenAI powered, runs seamlessly in-browser
+
+Focus on latency, UX, and unobtrusive controls 
+
+E-commerce Platform — Full MERN (2024*)
+
+Product catalog, cart, auth/login, admin dashboard
+
+Scalable REST backend and clean React UI 
+
+*Years are best-effort based on your experience timeline; adjust if needed.
+
+Case studies (2–3 deep dives): BranchGPT; Semantic Subtitle Translator. 
+
+Blog: No (for now).
+
+Contact: ggokull997@gmail.com • GitHub: github.com/ggokull997 • Alappuzha, Kerala 
+
+Resume PDF: /assets/resume.pdf
+
+Tech Stack (must)
+
+Frontend: React 18 + Vite, TypeScript, React Router, Framer Motion, Tailwind CSS (custom design tokens).
+
+Backend: Node.js 20 + Express (or Fastify), TypeScript, Prisma ORM.
+
+DB: SQLite for local dev; Postgres via DATABASE_URL for prod.
